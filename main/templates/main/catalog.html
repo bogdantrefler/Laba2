@@ -1,0 +1,30 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Каталог — FreshMart{% endblock %}
+
+{% block content %}
+<section class="catalog-page">
+    <h1>📦 Каталог товарів</h1>
+
+    {% if current_category %}
+        <h2>Категорія: {{ current_category.name }}</h2>
+    {% endif %}
+
+    <div class="cards">
+        {% for product in products %}
+        <div class="card">
+            <h3>{{ product.name }}</h3>
+            <p>{{ product.description }}</p>
+            <p class="price">{{ product.price }} грн</p>
+            <p>Категорія: {{ product.category.name }}</p>
+            {% if product.in_stock %}
+                <span class="in-stock">✅ В наявності</span>
+            {% else %}
+                <span class="out-stock">❌ Немає</span>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    <a href="/" class="btn">← На головну</a>
+</section>
+{% endblock %}

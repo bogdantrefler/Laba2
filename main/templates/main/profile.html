@@ -1,0 +1,45 @@
+{% extends 'main/base.html' %}
+{% block title %}Особистий кабінет — FreshMart{% endblock %}
+{% block content %}
+<section class="profile-page">
+    <h1>👤 Особистий кабінет</h1>
+    <div class="profile-info">
+        <p><strong>Логін:</strong> {{ user.username }}</p>
+        <p><strong>Ім'я:</strong> {{ user.first_name }} {{ user.last_name }}</p>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+    </div>
+
+    <h2>📦 {% if user.is_superuser %}Всі замовлення{% else %}Мої замовлення{% endif %}</h2>
+
+    {% if orders %}
+    <table class="cart-table">
+        <thead>
+            <tr>
+                {% if user.is_superuser %}<th>Користувач</th>{% endif %}
+                <th>Товар</th>
+                <th>Ім'я</th>
+                <th>Телефон</th>
+                <th>Кількість</th>
+                <th>Дата</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in orders %}
+            <tr>
+                {% if user.is_superuser %}<td>{{ order.user }}</td>{% endif %}
+                <td>{{ order.product.name }}</td>
+                <td>{{ order.customer_name }}</td>
+                <td>{{ order.customer_phone }}</td>
+                <td>{{ order.quantity }}</td>
+                <td>{{ order.created_at|date:"d.m.Y" }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p>Замовлень ще немає.</p>
+    {% endif %}
+
+    <a href="/logout/" class="btn btn-outline">Вийти з акаунту</a>
+</section>
+{% endblock %}

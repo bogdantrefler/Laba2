@@ -1,0 +1,36 @@
+{% extends 'main/base.html' %}
+
+{% block title %}{{ category.name }} — FreshMart{% endblock %}
+
+{% block content %}
+<section class="category-page">
+    <div class="page-header">
+        <h1>{{ category.name }}</h1>
+        <p>{{ category.description }}</p>
+    </div>
+
+    <div class="cards">
+        {% for product in products %}
+        <div class="card">
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% else %}
+                <div class="no-image">🛒</div>
+            {% endif %}
+            <h3>{{ product.name }}</h3>
+            <p>{{ product.description }}</p>
+            <p class="price">{{ product.price }} грн</p>
+            {% if product.in_stock %}
+                <span class="in-stock">✅ В наявності</span>
+            {% else %}
+                <span class="out-stock">❌ Немає</span>
+            {% endif %}
+            <a href="/product/{{ product.id }}/" class="btn">Детальніше</a>
+        </div>
+        {% empty %}
+            <p>У цій категорії поки немає товарів.</p>
+        {% endfor %}
+    </div>
+    <a href="/" class="btn btn-outline">← На головну</a>
+</section>
+{% endblock %}

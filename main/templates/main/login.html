@@ -1,0 +1,20 @@
+{% extends 'main/base.html' %}
+{% block title %}Вхід — FreshMart{% endblock %}
+{% block content %}
+<section class="auth-page">
+    <h1>🔐 Увійти</h1>
+    {% if error %}<p class="error-msg">{{ error }}</p>{% endif %}
+    <form method="POST" class="auth-form">
+        {% csrf_token %}
+        {% for field in form %}
+        <div class="form-group">
+            <label>{{ field.label }}</label>
+            {{ field }}
+        </div>
+        {% endfor %}
+        <button type="submit" class="btn">Увійти</button>
+    </form>
+    <p>Немає акаунту? <a href="/register/">Зареєструватись</a></p>
+    <p><a href="/reset/">Забули пароль?</a></p>
+</section>
+{% endblock %}

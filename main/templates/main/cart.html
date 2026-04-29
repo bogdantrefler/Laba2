@@ -1,0 +1,42 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Кошик — FreshMart{% endblock %}
+
+{% block content %}
+<section class="cart-page">
+    <h1>🛒 Ваш кошик</h1>
+
+    {% if items %}
+    <table class="cart-table">
+        <thead>
+            <tr>
+                <th>Товар</th>
+                <th>Ціна</th>
+                <th>Кількість</th>
+                <th>Сума</th>
+                <th>Дія</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td><a href="/product/{{ item.product.id }}/">{{ item.product.name }}</a></td>
+                <td>{{ item.product.price }} грн</td>
+                <td>{{ item.quantity }}</td>
+                <td>{{ item.total_price }} грн</td>
+                <td><a href="/cart/remove/{{ item.id }}/" class="btn-remove">❌ Видалити</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <div class="cart-total">
+        <strong>Загальна сума: {{ total }} грн</strong>
+    </div>
+    <button class="btn btn-buy">✅ Оформити замовлення</button>
+    {% else %}
+        <p class="empty-cart">Кошик порожній 😔</p>
+    {% endif %}
+
+    <a href="/" class="btn btn-outline">← На головну</a>
+</section>
+{% endblock %}

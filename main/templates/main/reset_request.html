@@ -1,0 +1,18 @@
+{% extends 'main/base.html' %}
+{% block title %}Відновлення паролю — FreshMart{% endblock %}
+{% block content %}
+<section class="auth-page">
+    <h1>🔑 Відновлення паролю</h1>
+    <p>Введіть email, який ви вказували при реєстрації</p>
+    {% if error %}<p class="error-msg">{{ error }}</p>{% endif %}
+    <form method="POST" class="auth-form">
+        {% csrf_token %}
+        <div class="form-group">
+            <label>{{ form.email.label }}</label>
+            {{ form.email }}
+        </div>
+        <button type="submit" class="btn">Надіслати код</button>
+    </form>
+    <p><a href="/login/">← Назад до входу</a></p>
+</section>
+{% endblock %}

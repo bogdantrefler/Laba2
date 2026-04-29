@@ -1,0 +1,76 @@
+{% extends 'main/base.html' %}
+
+{% block title %}{{ product.name }} — FreshMart{% endblock %}
+
+{% block content %}
+<section class="product-page">
+    <div class="product-detail">
+        <div class="product-image">
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% else %}
+                <div class="no-image-big">🛒</div>
+            {% endif %}
+        </div>
+        <div class="product-info">
+            <h1>{{ product.name }}</h1>
+            <p class="product-category">Категорія: <a href="/category/{{ product.category.id }}/">{{ product.category.name }}</a></p>
+            <p class="product-description">{{ product.description }}</p>
+            <p class="price-big">{{ product.price }} грн</p>
+
+            {% if avg_rating %}
+                <p class="avg-rating">⭐ Середня оцінка: <strong>{{ avg_rating }}/5</strong> ({{ ratings.count }} відгуків)</p>
+            {% else %}
+                <p class="avg-rating">Ще немає оцінок</p>
+            {% endif %}
+
+            {% if product.in_stock %}
+                <p class="in-stock">✅ Є в наявності</p>
+                <a href="/cart/add/{{ product.id }}/" class="btn btn-buy">🛒 Додати в кошик</a>
+            {% else %}
+                <p class="out-stock">❌ Немає в наявності</p>
+                <button class="btn btn-disabled" disabled>Немає в наявності</button>
+            {% endif %}
+
+            <a href="/category/{{ product.category.id }}/" class="btn btn-outline">← Назад до категорії</a>
+        </div>
+    </div>
+
+    <!-- ФОРМА ОЦІНКИ -->
+    <div class="rating-section">
+        <h2>⭐ Оцінити товар</h2>
+        <form method="POST">
+            {% csrf_token %}
+            <input type="hidden" name="rate" value="1">
+            <div class="form-group">
+                <label>{{ rating_form.name.label }}</label>
+                {{ rating_form.name }}
+            </div>
+            <div class="form-group">
+                <label>{{ rating_form.score.label }}</label>
+                {{ rating_form.score }}
+            </div>
+            <div class="form-group">
+                <label>{{ rating_form.comment.label }}</label>
+                {{ rating_form.comment }}
+            </div>
+            <button type="submit" class="btn">Надіслати оцінку</button>
+        </form>
+    </div>
+
+    <!-- ВІДГУКИ -->
+    {% if ratings %}
+    <div class="reviews-section">
+        <h2>💬 Відгуки покупців</h2>
+        {% for r in ratings %}
+        <div class="review-card">
+            <strong>{{ r.name }}</strong>
+            <span class="review-score">{{ r.score }}/5 ⭐</span>
+            {% if r.comment %}<p>{{ r.comment }}</p>{% endif %}
+            <small>{{ r.created_at|date:"d.m.Y" }}</small>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+</section>
+{% endblock %}
