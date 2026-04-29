@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title }}</title>
+</head>
+<body>
+    <h1>jefoijsdjckjaxkdncasnxokcn zxcvknso</h1>
+    <h1>{{ title }}</h1>
+    <p>{{ content }}</p>
+
+    {% if is_home %}
+        <h2>Перейти на сторінку:</h2>
+        <ul>
+            <li><a href="/about/">Про нас</a></li>
+            <li><a href="/contacts/">Контакти</a></li>
+        </ul>
+    {% else %}
+        <a href="/">← На головну</a>
+    {% endif %}
+</body>
+</html>
